@@ -1,13 +1,13 @@
-/* CSS for Trade Tornado - Blue & White Theme with Dark Mode Support */
+
 
 :root {
-    /* Pure Dark Theme Variables */
+    
     --bg-color: #000000;
     --container-bg: #121212;
     --text-primary: #ffffff;
     --text-secondary: #a8a8a8;
     --primary-blue: #0095f6;
-    /* Instagram Blue */
+  
     --primary-hover: #1877f2;
     --navbar-bg: #000000;
     --navbar-text: #ffffff;
@@ -28,7 +28,7 @@
     --error-text: #ed4956;
 }
 
-/* General Styles */
+
 body {
     font-family: Arial, sans-serif;
     background-color: var(--bg-color);
@@ -58,7 +58,7 @@ h2 {
     color: var(--primary-blue);
 }
 
-/* Navbar Styling */
+
 .navbar {
     background-color: var(--navbar-bg);
     color: var(--navbar-text);
@@ -94,7 +94,7 @@ h2 {
     color: var(--navbar-bg);
 }
 
-/* Theme Toggle Button */
+
 .theme-toggle {
     background: none;
     border: 1px solid var(--navbar-text);
@@ -105,7 +105,7 @@ h2 {
     font-size: 12px;
     font-weight: bold;
     margin-top: 0;
-    /* Override default button margin */
+    
     transition: all 0.2s;
 }
 
@@ -124,7 +124,7 @@ h2 {
     font-weight: bold;
 }
 
-/* Form Styles */
+
 form {
     display: flex;
     flex-direction: column;
@@ -158,7 +158,6 @@ select:focus {
     display: none;
 }
 
-/* Button Styles */
 button {
     margin-top: 20px;
     padding: 12px;
@@ -194,7 +193,6 @@ button.danger:hover {
     background-color: var(--danger-hover);
 }
 
-/* Card Styles */
 .items-list {
     display: flex;
     flex-direction: column;
@@ -237,7 +235,6 @@ button.danger:hover {
     flex: 1;
 }
 
-/* Chat & Messaging UI */
 .chat-container {
     border: 1px solid var(--input-border);
     padding: 15px;
@@ -328,7 +325,6 @@ button.danger:hover {
     border-top: 1px solid var(--input-border);
 }
 
-/* Error/Success Messages */
 .error-msg {
     color: var(--error-text);
     background: var(--error-bg);
@@ -339,7 +335,7 @@ button.danger:hover {
     border: 1px solid var(--error-border);
 }
 
-/* Footer (if any) */
+
 footer {
     text-align: center;
     padding: 20px;

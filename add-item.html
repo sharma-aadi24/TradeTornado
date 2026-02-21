@@ -64,12 +64,12 @@
 
     <script src="script.js"></script>
     <script>
-        // Local script to handle page-specific interactions
+        
         const typeSelect = document.getElementById('type');
         const priceContainer = document.getElementById('priceContainer');
         const priceInput = document.getElementById('price');
 
-        // Toggle price visibility based on type
+       
         typeSelect.addEventListener('change', () => {
             if (typeSelect.value === 'Resale') {
                 priceContainer.classList.remove('hidden');
@@ -81,7 +81,7 @@
             }
         });
 
-        // Form submission handling
+       
         document.getElementById('addItemForm').addEventListener('submit', function (e) {
             e.preventDefault();
 
@@ -95,10 +95,10 @@
                 contact: document.getElementById('contact').value
             };
 
-            // Call function from script.js to save item
+           
             saveItem(newItem);
 
-            // Success message and reset
+            
             alert('Item added successfully!');
             this.reset();
             priceContainer.classList.add('hidden');

@@ -31,14 +31,13 @@
             const email = document.getElementById('email').value.toLowerCase();
             const errorBox = document.getElementById('errorBox');
 
-            // Validate BPIT Email
             if (!email.endsWith('@bpit.ac.in')) {
                 errorBox.textContent = 'Please use your valid BPIT email (@bpit.ac.in)';
                 errorBox.classList.remove('hidden');
                 return;
             }
 
-            // Save user and redirect
+            
             const user = { name, email };
             localStorage.setItem('currentUser', JSON.stringify(user));
             window.location.href = 'index.html';

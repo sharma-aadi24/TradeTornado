@@ -25,10 +25,10 @@
         <h2>Confirm Purchase & Chat</h2>
 
         <div id="purchaseDetails" class="card" style="margin-top: 20px;">
-            <!-- Details will be loaded here -->
+            
         </div>
 
-        <!-- Chat Section -->
+        
         <div class="chat-container">
             <h3>Chat with Seller</h3>
             <div id="messageBox" class="message-box">
@@ -39,7 +39,7 @@
                 <button onclick="handleSendMessage()">Send</button>
             </div>
 
-            <!-- Negotiation Section -->
+            
             <div class="negotiation-area">
                 <h4>Negotiate Price</h4>
                 <div class="chat-input-area">
@@ -79,7 +79,7 @@
                 return;
             }
 
-            // Display Item Details
+          
             const detailsContainer = document.getElementById('purchaseDetails');
             detailsContainer.innerHTML = `
                 <h3 style="border-bottom: 2px solid #eee; padding-bottom: 10px;">${selectedItem.name}</h3>
@@ -98,7 +98,7 @@
             const messages = getMessages();
             const currentUser = getCurrentUser();
 
-            // Filter messages for THIS item only
+          
             const filteredMessages = messages.filter(m => m.itemId == selectedItem.id);
 
             messageBox.innerHTML = '';
@@ -112,7 +112,7 @@
                 const msgDiv = document.createElement('div');
                 msgDiv.className = `message ${isSentByMe ? 'sent' : 'received'}`;
 
-                // Check if it's an offer message
+              
                 const isOffer = msg.messageText.startsWith('Offered ₹');
                 const content = isOffer ? `<div class="offer-message">${msg.messageText}</div>` : msg.messageText;
 
@@ -124,7 +124,7 @@
                 messageBox.appendChild(msgDiv);
             });
 
-            // Scroll to bottom
+           
             messageBox.scrollTop = messageBox.scrollHeight;
         }
 
@@ -153,14 +153,14 @@
             }
         });
 
-        // Event listener for Enter key in chat input
+       
         document.getElementById('chatInput').addEventListener('keypress', function (e) {
             if (e.key === 'Enter') handleSendMessage();
         });
 
         window.onload = loadPageData;
 
-        // Auto-refresh chat every 3 seconds (simple polling for mock multi-tab usage)
+        
         setInterval(renderChat, 3000);
     </script>
 </body>

@@ -1,8 +1,4 @@
-// Helper functions for localStorage management and Authentication
 
-/**
- * Authentication Guard: Checks if a user is logged in.
- */
 function checkAuth() {
     const user = getCurrentUser();
     const isLoginPage = window.location.pathname.includes('login.html');
@@ -24,9 +20,7 @@ function logout() {
     window.location.href = 'login.html';
 }
 
-/**
- * Saves a new item with owner details
- */
+
 function saveItem(item) {
     const user = getCurrentUser();
     if (!user) return;
@@ -52,9 +46,7 @@ function deleteItem(itemId) {
     if (typeof renderProfileItems === 'function') renderProfileItems();
 }
 
-/**
- * Wishlist management
- */
+
 function addToWishlist(item) {
     const wishlist = getWishlist();
     const exists = wishlist.some(fav => fav.id === item.id);
@@ -79,9 +71,7 @@ function removeFromWishlist(itemId) {
     if (typeof renderWishlist === 'function') renderWishlist();
 }
 
-/**
- * Purchase Flow Logic
- */
+
 function navigateToPurchase(itemId) {
     localStorage.setItem('selectedItem', itemId);
     window.location.href = 'purchase.html';
@@ -114,19 +104,12 @@ function confirmPurchase(item) {
     wishlist = wishlist.filter(i => i.id !== item.id);
     localStorage.setItem('wishlist', JSON.stringify(wishlist));
 
-    // Clear messages for this item as it's sold
-    // (Optional: In a real app we might keep them, but here we'll keep storage clean)
-    // let messages = getMessages();
-    // messages = messages.filter(m => m.itemId !== item.id);
-    // localStorage.setItem('messages', JSON.stringify(messages));
 
     alert('Purchase successful!');
     window.location.href = 'profile.html';
 }
 
-/**
- * Messaging & Negotiation Logic
- */
+
 function getMessages() {
     const messages = localStorage.getItem('messages');
     return messages ? JSON.parse(messages) : [];
@@ -154,9 +137,7 @@ function sendMessage(itemId, receiverEmail, messageText) {
     }
 }
 
-/**
- * Seeds sample data
- */
+
 function seedSampleData() {
     const items = getItems();
     if (items.length === 0) {
