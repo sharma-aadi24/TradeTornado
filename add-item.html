@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Tornado - Sell Item</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Trade Tornado - Sell Item</h1>
+
+        <nav>
+            <a href="index.html">Browse Items</a>
+            <a href="profile.html">Profile</a>
+
+            <span class="logout-btn" onclick="logout()">Logout</span>
+        </nav>
+
+        <h2>Add New Item</h2>
+        <form id="addItemForm">
+            <label for="itemName">Item Name</label>
+            <input type="text" id="itemName" required placeholder="e.g. Scientific Calculator">
+
+            <label for="category">Category</label>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Books">Books</option>
+                <option value="Calculators">Calculators</option>
+                <option value="Drafter">Drafter</option>
+                <option value="Sheets">Sheets</option>
+                <option value="Sheet holders">Sheet holders</option>
+                <option value="Aakash books">Aakash books</option>
+                <option value="Bags">Bags</option>
+                <option value="Other">Other college materials</option>
+            </select>
+
+            <label for="condition">Condition</label>
+            <select id="condition" required>
+                <option value="New">New</option>
+                <option value="Good">Good</option>
+                <option value="Used">Used</option>
+            </select>
+
+            <label for="type">Type</label>
+            <select id="type" required>
+                <option value="Donation">Donation</option>
+                <option value="Resale">Resale</option>
+            </select>
+
+            <div id="priceContainer" class="hidden">
+                <label for="price">Price (₹)</label>
+                <input type="number" id="price" placeholder="Enter price">
+            </div>
+
+            <label for="contact">Contact Info</label>
+            <input type="text" id="contact" required placeholder="Phone number or Email">
+
+            <button type="submit">List Item</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Local script to handle page-specific interactions
+        const typeSelect = document.getElementById('type');
+        const priceContainer = document.getElementById('priceContainer');
+        const priceInput = document.getElementById('price');
+
+        // Toggle price visibility based on type
+        typeSelect.addEventListener('change', () => {
+            if (typeSelect.value === 'Resale') {
+                priceContainer.classList.remove('hidden');
+                priceInput.required = true;
+            } else {
+                priceContainer.classList.add('hidden');
+                priceInput.required = false;
+                priceInput.value = '';
+            }
+        });
+
+        // Form submission handling
+        document.getElementById('addItemForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const newItem = {
+                id: Date.now(), // Unique ID for each item
+                name: document.getElementById('itemName').value,
+                category: document.getElementById('category').value,
+                condition: document.getElementById('condition').value,
+                type: document.getElementById('type').value,
+                price: document.getElementById('price').value || 'Free',
+                contact: document.getElementById('contact').value
+            };
+
+            // Call function from script.js to save item
+            saveItem(newItem);
+
+            // Success message and reset
+            alert('Item added successfully!');
+            this.reset();
+            priceContainer.classList.add('hidden');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Tornado - Browse Items</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="brand">Trade Tornado</div>
+        <div class="nav-links">
+            <a href="index.html">Sell Item</a>
+            <a href="browse.html">Browse Items</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="profile.html">Profile</a>
+
+            <span class="logout-btn" onclick="logout()">Logout</span>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 20px;">
+        <h2>Available Items</h2>
+        <div id="itemsContainer" class="items-list"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function renderItems() {
+            const container = document.getElementById('itemsContainer');
+            const items = getItems();
+            const currentUser = getCurrentUser();
+
+            if (items.length === 0) {
+                container.innerHTML = '<p style="text-align:center;">No items available yet.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            items.forEach(item => {
+                const isOwner = currentUser && item.ownerEmail === currentUser.email;
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>${item.name}</h3>
+                    <p><span class="label">Category:</span> ${item.category}</p>
+                    <p><span class="label">Condition:</span> ${item.condition}</p>
+                    <p><span class="label">Type:</span> ${item.type}</p>
+                    <p><span class="label">Price:</span> ₹${item.price}</p>
+                    <p><span class="label">Listed by:</span> ${item.ownerEmail}</p>
+                    <div class="card-actions">
+                        <button class="secondary" onclick='addToWishlist(${JSON.stringify(item)})'>Add to Wishlist</button>
+                        ${item.type === 'Resale' ? `<button style="background-color: #ffc107; color: #000;" onclick="navigateToPurchase(${item.id})">Purchase</button>` : ''}
+                        ${isOwner ? `<button class="danger" onclick="deleteItem(${item.id})">Remove</button>` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        window.onload = renderItems;
+    </script>
+</body>
+
+</html>

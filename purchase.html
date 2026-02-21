@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Tornado - Purchase Item</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="brand">Trade Tornado</div>
+        <div class="nav-links">
+            <a href="index.html">Sell Item</a>
+            <a href="browse.html">Browse Items</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="profile.html">Profile</a>
+
+            <span class="logout-btn" onclick="logout()">Logout</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Confirm Purchase & Chat</h2>
+
+        <div id="purchaseDetails" class="card" style="margin-top: 20px;">
+            <!-- Details will be loaded here -->
+        </div>
+
+        <!-- Chat Section -->
+        <div class="chat-container">
+            <h3>Chat with Seller</h3>
+            <div id="messageBox" class="message-box">
+                <!-- Messages will appear here -->
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Type a message...">
+                <button onclick="handleSendMessage()">Send</button>
+            </div>
+
+            <!-- Negotiation Section -->
+            <div class="negotiation-area">
+                <h4>Negotiate Price</h4>
+                <div class="chat-input-area">
+                    <input type="number" id="offerInput" placeholder="Enter your offer price (₹)">
+                    <button onclick="handleSendOffer()" class="secondary">Send Offer</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; border-top: 2px solid #eee; padding-top: 20px;">
+            <button id="confirmBtn" style="width: 100%; height: 50px; font-size: 18px;" class="secondary">Confirm
+                Purchase (Finalize Sale)</button>
+            <p style="text-align: center; color: #666; margin-top: 15px;">
+                <a href="browse.html" style="color: #666; text-decoration: none;">Cancel and Go Back</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let selectedItem = null;
+
+        function loadPageData() {
+            const itemId = localStorage.getItem('selectedItem');
+            if (!itemId) {
+                window.location.href = 'browse.html';
+                return;
+            }
+
+            const items = getItems();
+            selectedItem = items.find(i => i.id == itemId);
+
+            if (!selectedItem) {
+                // Check if it was already purchased (optional logic)
+                alert('Item not available!');
+                window.location.href = 'browse.html';
+                return;
+            }
+
+            // Display Item Details
+            const detailsContainer = document.getElementById('purchaseDetails');
+            detailsContainer.innerHTML = `
+                <h3 style="border-bottom: 2px solid #eee; padding-bottom: 10px;">${selectedItem.name}</h3>
+                <p><span class="label">Ask Price:</span> ₹${selectedItem.price}</p>
+                <div style="background: #f9f9f9; padding: 15px; border-radius: 4px; margin-top: 15px;">
+                    <p><span class="label">Seller:</span> ${selectedItem.ownerName}</p>
+                    <p><span class="label">Contact:</span> ${selectedItem.contactPhone}</p>
+                </div>
+            `;
+
+            renderChat();
+        }
+
+        function renderChat() {
+            const messageBox = document.getElementById('messageBox');
+            const messages = getMessages();
+            const currentUser = getCurrentUser();
+
+            // Filter messages for THIS item only
+            const filteredMessages = messages.filter(m => m.itemId == selectedItem.id);
+
+            messageBox.innerHTML = '';
+
+            if (filteredMessages.length === 0) {
+                messageBox.innerHTML = '<p style="text-align:center; color:#999; margin-top:20px;">No messages yet. Send a message to start chatting!</p>';
+            }
+
+            filteredMessages.forEach(msg => {
+                const isSentByMe = msg.senderEmail === currentUser.email;
+                const msgDiv = document.createElement('div');
+                msgDiv.className = `message ${isSentByMe ? 'sent' : 'received'}`;
+
+                // Check if it's an offer message
+                const isOffer = msg.messageText.startsWith('Offered ₹');
+                const content = isOffer ? `<div class="offer-message">${msg.messageText}</div>` : msg.messageText;
+
+                msgDiv.innerHTML = `
+                    <span class="sender">${isSentByMe ? 'You' : msg.senderName}</span>
+                    <div class="text">${content}</div>
+                    <span class="time">${msg.timestamp}</span>
+                `;
+                messageBox.appendChild(msgDiv);
+            });
+
+            // Scroll to bottom
+            messageBox.scrollTop = messageBox.scrollHeight;
+        }
+
+        function handleSendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            sendMessage(selectedItem.id, selectedItem.ownerEmail, text);
+            input.value = '';
+        }
+
+        function handleSendOffer() {
+            const input = document.getElementById('offerInput');
+            const price = input.value.trim();
+            if (!price) return;
+
+            const offerText = `Offered ₹${price}`;
+            sendMessage(selectedItem.id, selectedItem.ownerEmail, offerText);
+            input.value = '';
+        }
+
+        document.getElementById('confirmBtn').addEventListener('click', () => {
+            if (selectedItem) {
+                confirmPurchase(selectedItem);
+            }
+        });
+
+        // Event listener for Enter key in chat input
+        document.getElementById('chatInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') handleSendMessage();
+        });
+
+        window.onload = loadPageData;
+
+        // Auto-refresh chat every 3 seconds (simple polling for mock multi-tab usage)
+        setInterval(renderChat, 3000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Tornado - My Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="brand">Trade Tornado</div>
+        <div class="nav-links">
+            <a href="index.html">Sell Item</a>
+            <a href="browse.html">Browse Items</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="profile.html">Profile</a>
+
+            <span class="logout-btn" onclick="logout()">Logout</span>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 20px;">
+        <div id="userInfo"
+            style="text-align: center; margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 20px;">
+            <h2 id="userNameDisplay">User Name</h2>
+            <p id="userEmailDisplay" style="color: #666;">user@bpit.ac.in</p>
+        </div>
+
+        <section>
+            <h3>Items I Have Listed</h3>
+            <div id="userItemsContainer" class="items-list"></div>
+        </section>
+
+        <section style="margin-top: 40px; border-top: 2px solid #eee; padding-top: 30px;">
+            <h3>Items I Have Purchased</h3>
+            <div id="purchasedItemsContainer" class="items-list"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function renderProfile() {
+            const user = getCurrentUser();
+            if (!user) return;
+
+            document.getElementById('userNameDisplay').textContent = user.name;
+            document.getElementById('userEmailDisplay').textContent = user.email;
+
+            renderProfileItems();
+            renderPurchasedItems();
+        }
+
+        function renderProfileItems() {
+            const container = document.getElementById('userItemsContainer');
+            const items = getItems();
+            const user = getCurrentUser();
+            const userItems = items.filter(item => item.ownerEmail === user.email);
+
+            if (userItems.length === 0) {
+                container.innerHTML = '<p style="color: #666;">You haven\'t listed any items yet.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            userItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>${item.name}</h3>
+                    <p><span class="label">Price:</span> ₹${item.price}</p>
+                    <div class="card-actions">
+                        <button class="danger" onclick="deleteItem(${item.id})">Remove Listing</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderPurchasedItems() {
+            const container = document.getElementById('purchasedItemsContainer');
+            const purchased = getPurchasedItems();
+            const user = getCurrentUser();
+            const myPurchases = purchased.filter(item => item.buyerEmail === user.email);
+
+            if (myPurchases.length === 0) {
+                container.innerHTML = '<p style="color: #666;">No purchase history found.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            myPurchases.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.background = '#f1fff4';
+                card.innerHTML = `
+                    <h3>${item.name}</h3>
+                    <p><span class="label">Bought for:</span> ₹${item.price}</p>
+                    <p><span class="label">Seller:</span> ${item.ownerName}</p>
+                    <p><span class="label">Purchased on:</span> ${item.purchaseDate}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.onload = renderProfile;
+    </script>
+</body>
+
+</html>

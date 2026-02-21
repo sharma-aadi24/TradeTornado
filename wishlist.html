@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Tornado - Wishlist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="brand">Trade Tornado</div>
+        <div class="nav-links">
+            <a href="index.html">Sell Item</a>
+            <a href="browse.html">Browse Items</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="profile.html">Profile</a>
+
+            <span class="logout-btn" onclick="logout()">Logout</span>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 20px;">
+        <h2>My Wishlist</h2>
+        <div id="wishlistContainer" class="items-list"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function renderWishlist() {
+            const container = document.getElementById('wishlistContainer');
+            const wishlist = getWishlist();
+
+            if (wishlist.length === 0) {
+                container.innerHTML = '<p style="text-align:center;">Your wishlist is empty.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            wishlist.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>${item.name}</h3>
+                    <p><span class="label">Price:</span> ₹${item.price}</p>
+                    <div class="card-actions">
+                        ${item.type === 'Resale' ? `<button style="background-color: #ffc107; color: #000;" onclick="navigateToPurchase(${item.id})">Purchase</button>` : ''}
+                        <button class="danger" onclick="removeFromWishlist(${item.id})">Remove</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        window.onload = renderWishlist;
+    </script>
+</body>
+
+</html>

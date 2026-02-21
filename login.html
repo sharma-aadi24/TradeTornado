@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Tornado - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container" style="max-width: 400px; margin-top: 100px;">
+        <h1>Trade Tornado</h1>
+        <div id="errorBox" class="error-msg hidden"></div>
+        <form id="loginForm">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required placeholder="Enter your name">
+
+            <label for="email">BPIT Email</label>
+            <input type="email" id="email" required placeholder="yourname@bpit.ac.in">
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value.toLowerCase();
+            const errorBox = document.getElementById('errorBox');
+
+            // Validate BPIT Email
+            if (!email.endsWith('@bpit.ac.in')) {
+                errorBox.textContent = 'Please use your valid BPIT email (@bpit.ac.in)';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            // Save user and redirect
+            const user = { name, email };
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+
+</html>
