@@ -11,7 +11,7 @@ The website contains the following sections for better user experience :
 
 TradeTornado is styled in such a way that it is user friendly , smooth design and best UI. 
 
-Preview of Website  :-
+Preview of Website  :- visit this( link https://effulgent-axolotl-4f2e8d.netlify.app/login.html )
 1. Login/signup with your BPIT email .
 <img width="704" height="771" alt="Screenshot 2026-02-20 225037" src="https://github.com/user-attachments/assets/5d46d817-5a06-4200-ae96-567e3e55b658" />
 
